@@ -1,0 +1,277 @@
+/* === Reset & Base === */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --col-bg: #0a0e14;
+  --col-text: #e8dcc8;
+  --col-accent: #c9a84c;
+  --col-accent-soft: rgba(201,168,76,0.5);
+  --col-danger: #b04040;
+  --col-success: #5a9e6f;
+  --col-peace-high: #5a9e6f;
+  --col-peace-mid: #c9a84c;
+  --col-peace-low: #b04040;
+  font-family: "Georgia", "Times New Roman", serif;
+  color: var(--col-text);
+  background: var(--col-bg);
+}
+
+html, body {
+  width: 100%; height: 100%;
+  overflow: hidden;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body.high-contrast {
+  --col-bg: #000;
+  --col-text: #fff;
+}
+
+/* === Canvas === */
+#game-canvas {
+  display: block;
+  width: 100%; height: 100%;
+  position: fixed; top: 0; left: 0;
+  z-index: 0;
+}
+
+/* === HUD Top === */
+#hud-top {
+  position: fixed; top: 0; left: 0; right: 0;
+  height: 30px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 14px;
+  z-index: 12;
+  pointer-events: none;
+  font-size: 13px; font-weight: 600;
+  background: linear-gradient(to bottom, rgba(10,14,20,0.6) 0%, transparent 100%);
+}
+#hud-top > * { pointer-events: auto; }
+#hud-score { color: var(--col-accent); min-width: 70px; }
+#hud-timer { color: var(--col-text); opacity: 0.6; font-size: 12px; min-width: 44px; text-align: right; }
+#btn-settings {
+  background: none; border: none; color: var(--col-text);
+  font-size: 18px; cursor: pointer; opacity: 0.5;
+}
+#btn-settings:hover { opacity: 0.9; }
+
+/* === HUD Left (Inner Peace) === */
+#hud-left {
+  position: fixed; top: 50px; left: 12px;
+  z-index: 10; display: flex; flex-direction: column; align-items: center; gap: 4px;
+  pointer-events: none;
+}
+#multiplier-label {
+  font-size: 12px; font-weight: 700; color: var(--col-accent);
+}
+#stability-bar-container {
+  width: 10px; height: 130px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 5px; overflow: hidden;
+  position: relative;
+  border: 1px solid rgba(201,168,76,0.15);
+}
+#stability-bar {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 100%;
+  background: var(--col-peace-high);
+  border-radius: 5px;
+  transition: height 0.3s ease, background 0.4s ease;
+}
+#stability-bar.flash-loss {
+  animation: barFlashLoss 0.4s ease;
+}
+#stability-bar.flash-gain {
+  animation: barFlashGain 0.4s ease;
+}
+@keyframes barFlashLoss {
+  0% { box-shadow: 0 0 12px 4px rgba(176,64,64,0.8); }
+  100% { box-shadow: none; }
+}
+@keyframes barFlashGain {
+  0% { box-shadow: 0 0 12px 4px rgba(90,158,111,0.8); }
+  100% { box-shadow: none; }
+}
+#stability-pct {
+  font-size: 9px; opacity: 0.5;
+  text-transform: uppercase; letter-spacing: 1px;
+  writing-mode: vertical-rl; text-orientation: mixed;
+  margin-top: 4px;
+}
+
+/* === Phase Caption (inline in HUD bar, centered) === */
+#phase-caption {
+  font-size: 10px; font-weight: 400;
+  text-transform: uppercase; letter-spacing: 2px;
+  opacity: 0.5; font-style: italic;
+  pointer-events: none;
+  flex: 1; text-align: center;
+  white-space: nowrap; overflow: hidden;
+}
+
+/* === Hint Text (below HUD bar, centered) === */
+#hint-text {
+  position: fixed; top: 38px; left: 50%; transform: translateX(-50%);
+  z-index: 11;
+  font-size: 15px; font-style: italic;
+  color: var(--col-text);
+  text-align: center;
+  pointer-events: none;
+  max-width: 80%; white-space: nowrap;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.9);
+  transition: opacity 0.5s ease;
+}
+
+/* === Tap Zone === */
+#tap-zone {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  height: 30%;
+  z-index: 5;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+}
+#tap-pulse {
+  width: 56px; height: 56px;
+  border: 1.5px solid var(--col-accent-soft);
+  border-radius: 50%;
+  animation: breathe 3s ease-in-out infinite;
+}
+body.reduced-motion #tap-pulse { animation: none; }
+
+@keyframes breathe {
+  0%, 100% { transform: scale(1); opacity: 0.25; }
+  50% { transform: scale(1.2); opacity: 0.5; }
+}
+
+/* === Modals / Overlays === */
+.hidden { display: none !important; }
+
+#modal-overlay, #settings-overlay {
+  position: fixed; inset: 0;
+  background: rgba(5,8,12,0.85);
+  z-index: 100;
+  display: flex; align-items: center; justify-content: center;
+}
+
+#modal, #settings-panel {
+  background: #12161e;
+  border: 1px solid rgba(201,168,76,0.15);
+  border-radius: 16px;
+  padding: 28px; max-width: 380px; width: 90%;
+  text-align: center;
+}
+
+#modal h2, #settings-panel h2 {
+  margin-bottom: 8px; font-size: 22px; color: var(--col-accent);
+}
+.modal-subtitle {
+  font-size: 13px; opacity: 0.6; font-style: italic;
+  margin-bottom: 16px;
+}
+
+#modal-stats {
+  text-align: left; font-size: 14px; line-height: 2;
+  margin-bottom: 16px;
+}
+#modal-stats span { font-weight: 700; color: var(--col-accent); }
+
+#modal-actions {
+  display: flex; gap: 12px; justify-content: center; margin-bottom: 12px;
+}
+
+button {
+  background: var(--col-accent); color: #0a0e14;
+  border: none; padding: 10px 22px;
+  border-radius: 10px; font-size: 14px; font-weight: 600;
+  cursor: pointer; font-family: inherit;
+}
+button:hover { filter: brightness(1.1); }
+
+#settings-panel label {
+  display: block; text-align: left; margin: 10px 0;
+  font-size: 14px; cursor: pointer;
+}
+#settings-panel input[type="checkbox"] { margin-right: 8px; }
+#btn-close-settings { margin-top: 16px; }
+
+/* === Tutorial === */
+#tutorial-overlay {
+  position: fixed; inset: 0;
+  z-index: 200;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(5,8,12,0.95);
+  overflow-y: auto;
+}
+#tutorial-panel {
+  max-width: 440px; width: 92%;
+  padding: 28px 24px;
+  text-align: center;
+}
+#tutorial-panel h1 {
+  font-size: 32px; color: var(--col-accent); margin-bottom: 4px;
+}
+.tutorial-tagline {
+  font-size: 14px; opacity: 0.6; font-style: italic;
+  margin-bottom: 24px;
+}
+.tutorial-cards {
+  display: flex; flex-direction: column; gap: 14px;
+  margin-bottom: 20px;
+}
+.tutorial-card {
+  background: rgba(201,168,76,0.06);
+  border: 1px solid rgba(201,168,76,0.12);
+  border-radius: 12px;
+  padding: 14px 16px;
+  text-align: left;
+}
+.tutorial-icon {
+  font-size: 24px; margin-bottom: 4px;
+}
+.tutorial-card h3 {
+  font-size: 15px; color: var(--col-accent);
+  margin-bottom: 4px;
+}
+.tutorial-card p {
+  font-size: 13px; line-height: 1.5; opacity: 0.8;
+}
+.tutorial-controls {
+  font-size: 13px; opacity: 0.5; margin-bottom: 16px;
+}
+.tutorial-controls kbd {
+  background: rgba(255,255,255,0.08);
+  border-radius: 4px; padding: 2px 8px;
+  font-family: inherit;
+}
+.btn-begin {
+  font-size: 16px; padding: 12px 32px;
+  border-radius: 12px;
+  background: var(--col-accent); color: #0a0e14;
+}
+
+/* === Start Screen === */
+#start-screen {
+  position: fixed; inset: 0;
+  z-index: 90;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  background: var(--col-bg);
+}
+#start-screen h1 {
+  font-size: 34px; margin-bottom: 12px; color: var(--col-accent);
+}
+#start-screen p { font-size: 15px; opacity: 0.6; margin: 4px 0; }
+#start-screen kbd {
+  background: rgba(255,255,255,0.08); border-radius: 4px; padding: 2px 6px;
+}
+
+.disclaimer {
+  font-size: 10px; opacity: 0.35; margin-top: 10px; font-style: italic;
+}
+
+/* === Responsive === */
+@media (min-width: 768px) {
+  #tap-zone { height: 20%; }
+  #hint-text { font-size: 16px; }
+}

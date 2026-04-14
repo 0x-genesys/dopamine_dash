@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <meta name="description" content="Monk's Path — a meditative game about guiding a monk through calm and chaos using mindful breathing." />
+  <title>Monk's Path — A Meditation Game</title>
+  <link rel="stylesheet" href="/src/styles.css" />
+</head>
+<body>
+  <!-- Top HUD bar -->
+  <div id="hud-top">
+    <span id="hud-score" title="Mindfulness score">☸ 0</span>
+    <span id="phase-caption">Stillness</span>
+    <span id="hud-timer">0:00</span>
+    <button id="btn-settings" aria-label="Settings">☸</button>
+  </div>
+
+  <!-- Left overlay — Inner Peace meter -->
+  <div id="hud-left">
+    <div id="multiplier-label" title="Flow depth">☯ ×1.0</div>
+    <div id="stability-bar-container" title="Inner Peace — don't let it reach zero!">
+      <div id="stability-bar"></div>
+    </div>
+    <div id="stability-pct">Peace</div>
+  </div>
+
+  <!-- Floating hint text -->
+  <div id="hint-text" aria-live="polite"></div>
+
+  <!-- Game canvas -->
+  <canvas id="game-canvas"></canvas>
+
+  <!-- Tap zone (mobile) -->
+  <div id="tap-zone" role="button" aria-label="Tap to breathe — guide the monk">
+    <div id="tap-pulse"></div>
+  </div>
+
+  <!-- Game-over / post-run modal -->
+  <div id="modal-overlay" class="hidden">
+    <div id="modal">
+      <h2>🪷 Journey Complete</h2>
+      <p class="modal-subtitle">The monk rests. Reflect on your path.</p>
+      <div id="modal-stats"></div>
+      <div id="modal-actions">
+        <button id="btn-replay">🧘 Meditate Again</button>
+        <button id="btn-share">Share Path</button>
+      </div>
+      <p class="disclaimer">A mindfulness exercise — not a medical treatment.</p>
+    </div>
+  </div>
+
+  <!-- Settings panel -->
+  <div id="settings-overlay" class="hidden">
+    <div id="settings-panel">
+      <h2>☸ Settings</h2>
+      <label><input type="checkbox" id="opt-mute" /> Mute singing bowls</label>
+      <label><input type="checkbox" id="opt-reduced-motion" /> Reduced motion</label>
+      <label><input type="checkbox" id="opt-high-contrast" /> High contrast</label>
+      <button id="btn-close-settings">Close</button>
+    </div>
+  </div>
+
+  <!-- Tutorial overlay (shows first time) -->
+  <div id="tutorial-overlay">
+    <div id="tutorial-panel">
+      <h1>🧘 Monk's Path</h1>
+      <p class="tutorial-tagline">Guide a monk through the landscape of the mind</p>
+
+      <div class="tutorial-cards">
+        <div class="tutorial-card">
+          <div class="tutorial-icon">🪷</div>
+          <h3>Your Journey</h3>
+          <p>Your <strong>gentle taps</strong> are the monk's breaths — each one lifts the spirit upward.</p>
+        </div>
+
+        <div class="tutorial-card">
+          <div class="tutorial-icon">☯</div>
+          <h3>Your Goal</h3>
+          <p>Keep the <strong>Peace bar</strong> (left side) from reaching zero.<br>
+          <span style="color:#5a9e6f">🪷 Lotus flowers → restore peace</span><br>
+          <span style="color:#b04040">👹 Demons → drain your peace</span><br>
+          <span style="color:#b04040">📱💰💼 Distractions → worldly temptations</span><br>
+          <span style="color:#7a9e70">🔔 Singing bowls → boost mindfulness</span></p>
+        </div>
+
+        <div class="tutorial-card">
+          <div class="tutorial-icon">🔔</div>
+          <h3>The Rhythm</h3>
+          <p>Tap in a calm, steady rhythm — like breathing. Too fast creates anxiety. <strong>Singing bowls</strong> ring when your rhythm is true.</p>
+        </div>
+      </div>
+
+      <div class="tutorial-controls">
+        <kbd>Tap</kbd> · <kbd>Click</kbd> · <kbd>Space</kbd>
+      </div>
+
+      <button id="btn-begin" class="btn-begin">🙏 Begin the Path</button>
+    </div>
+  </div>
+
+  <!-- Start screen (for replays after tutorial) -->
+  <div id="start-screen" class="hidden">
+    <h1>🧘 Monk's Path</h1>
+    <p>Tap, click, or press <kbd>Space</kbd> to begin meditation</p>
+    <p class="disclaimer">A mindfulness exercise — not a medical treatment.</p>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

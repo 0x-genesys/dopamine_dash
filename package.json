@@ -1,0 +1,24 @@
+{
+  "name": "dopamine-dash",
+  "version": "1.0.0",
+  "description": "A rhythmic, momentum-driven browser arcade game that trains dopamine regulation and attention control.",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently \"npm run serve\" \"npm run server\"",
+    "serve": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "server": "node server/index.js",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5"
+  },
+  "devDependencies": {
+    "vite": "^5.0.0",
+    "concurrently": "^8.2.2",
+    "vitest": "^1.0.0"
+  }
+}
